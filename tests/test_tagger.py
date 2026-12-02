@@ -79,7 +79,9 @@ class TaggerTests(unittest.TestCase):
             self.assertTrue(Tagger.VALIDATE_INPUTS(None,None,'invalid','absent'))
             first=Tagger.IS_CHANGED(None,config_json='invalid'); second=Tagger.IS_CHANGED(None,config_json='invalid')
             self.assertNotEqual(first,second);json.dumps({'is_changed':[first]},allow_nan=False)
-        for invalid in ('',' ','x'*4001,'\ud800'):
+        for blank in (None,'',' '):
+            self.assertEqual(Tagger().tag(manual_prompt=blank)['result'][0],'')
+        for invalid in ('x'*4001,'\ud800'):
             with self.assertRaises(StateError):Tagger().tag(manual_prompt=invalid)
 
     def test_manual_sixteen_baselines_unchanged(self):
@@ -159,8 +161,12 @@ class TaggerTests(unittest.TestCase):
 
     def test_multiple_checked_before_user_exclusions(self):
         self.cfg['exclude_tags']=['2girls']
-        with self.assertRaisesRegex(StateError,'E_MULTIPLE_SUBJECTS'):build_profile([dict(name='2girls',category=0,score=.9)],self.cfg,self.model,'a'*64)
-        with self.assertRaisesRegex(StateError,'E_APPEARANCE_EMPTY'):build_profile([dict(name='outdoors',category=0,score=.9)],self.cfg,self.model,'a'*64)
+        tags=[dict(name=n,category=0,score=.9) for n in ('2girls','blue_hair')]
+        prompt,profile,filtered=build_profile(tags,self.cfg,self.model,'a'*64)
+        self.assertEqual(prompt,'');self.assertTrue(filtered['multiple_subjects'])
+        self.cfg['multi_subject_policy']='allow'
+        self.assertIn('blue hair',build_profile(tags,self.cfg,self.model,'a'*64)[0])
+        self.assertEqual(build_profile([dict(name='outdoors',category=0,score=.9)],self.cfg,self.model,'a'*64)[0],'')
 
     def test_literal_not_emphasis(self):
         self.assertEqual(literal('score_7'),'score_7')

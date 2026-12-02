@@ -15,7 +15,12 @@ The [WAI-ANIMA + Turbo workflow](examples/WAI-Anima-Turbo-SnapRef-3View.json) st
 
 1. Install the [SnapRef custom node for Anima](https://github.com/ArcAnima/SnapRef/tree/main/comfyui_nodes/snapref). Extract the [official ZIP](https://github.com/ArcAnima/SnapRef/archive/refs/heads/main.zip) and copy its `comfyui_nodes/snapref` folder to `ComfyUI/custom_nodes/snapref/`.
 2. Put [snapref_v2s_pre1.safetensors](https://huggingface.co/0ppxnhximxr/snapref-v2s/blob/main/snapref_v2s_pre1.safetensors) in `ComfyUI/models/loras/`. Restart ComfyUI, reload the browser and open the workflow. It uses **SnapRef (Advanced)** in **Character & Style** mode (`cs`). Select the PRE1 file in its **adapter** field.
-3. Choose a reference in **Load Image**. In **SnapRef ON / OFF**, turn the switch **on** to use the image and its appearance tags, or **off** to use the tags alone. Run the workflow. The standard **Save Image** node saves all selected views together as a PNG.
+3. Choose the reference in **Load Image**. For image-only generation, turn **SnapRef ON / OFF** on, set the Tagger to manual input and leave the manual prompt empty. In the supplied **cs** mode no trigger word or reference caption is needed. The Designer supplies the view directions. Turn image tagging on if you also want appearance tags. In **style** mode, describe the intended character because the reference supplies only the style.
+4. With SnapRef off, use image tagging or enter a description to specify a character. With both off and the manual prompt blank, generation uses just the view and part instructions. If multiple subjects are detected with multiple-subject tags disabled, automatic appearance tags are skipped and explicit part instructions still apply. The standard **Save Image** node saves the sheet.
+
+The SnapRef example starts with character and series name tags off. With both SnapRef and image tagging on, the adapter supplies visual features and the Tagger supplies appearance text. If inferred tags change the outfit, switch off tagging to use the reference alone.
+
+Built-in view prompts describe visible surfaces and screen direction. To request a medical illustration, enter the terminology in your own prompt. With both reference and appearance text disabled, each view can depict a different person.
 
 Existing v1 workflows remain compatible. The original text/tag workflow can run without SnapRef. The default full-body back prompt now asks for a direct rear view showing the back of the head and both heels. You can edit it in **Prompts**.
 
@@ -130,7 +135,7 @@ When working without an image, disconnect Load Image: ComfyUI validates a connec
 - **Include series names:** add detected series/copyright tags where supported. WD has no dedicated copyright category.
 - **Allow multiple subjects:** permit analysis of multiple subjects; their features may mix. Leave OFF for a single character sheet.
 
-The supplied template has character/series names ON and multiple subjects OFF. New standalone Tagger nodes start with all three OFF. Artist/style tags are not automatically adopted into generation prompts. Preview outputs can be connected to **Preview Any** for inspection.
+The original text/tag template has character/series names ON and multiple subjects OFF. New standalone Tagger nodes start with all three OFF. Artist/style tags are not automatically adopted into generation prompts. Preview outputs can be connected to **Preview Any** for inspection.
 
 ## Sheet controls
 

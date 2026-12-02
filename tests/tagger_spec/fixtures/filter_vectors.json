@@ -260,7 +260,29 @@
         }
       ],
       "expected": {
-        "error": "E_MULTIPLE_SUBJECTS"
+        "groups": {
+          "subject": [],
+          "hair": [],
+          "face": [],
+          "body": [],
+          "upper_outfit": [],
+          "lower_outfit": [],
+          "hands": [],
+          "feet": [],
+          "head_accessories": [],
+          "body_accessories": []
+        },
+        "excluded": [
+          {
+            "name": "2girls",
+            "reason": "multiple_subjects"
+          },
+          {
+            "name": "blue_hair",
+            "reason": "multiple_subjects"
+          }
+        ],
+        "review": []
       }
     },
     {

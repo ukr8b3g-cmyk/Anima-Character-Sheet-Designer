@@ -46,10 +46,10 @@
         "Node name for S&R": "PrimitiveStringMultiline"
       },
       "widgets_values": [
-        "1girl, solo,  Hatsune Miku, maid uniform, apron,"
+        ""
       ],
       "widgets_values_named": {
-        "value": "1girl, solo,  Hatsune Miku, maid uniform, apron,"
+        "value": ""
       },
       "color": "#232",
       "bgcolor": "#353"
@@ -629,8 +629,8 @@
         "qwen_3_06b_base.safetensors",
         "anima\\anima-turbo-lora-v0.2.safetensors",
         "ANIMA\\waiANIMA_v10Base10.safetensors",
-        true,
-        true,
+        false,
+        false,
         false
       ],
       "widgets_values_named": {
@@ -641,8 +641,8 @@
         "clip_name": "qwen_3_06b_base.safetensors",
         "lora_name": "anima\\anima-turbo-lora-v0.2.safetensors",
         "unet_name": "ANIMA\\waiANIMA_v10Base10.safetensors",
-        "include_character": true,
-        "include_copyright": true,
+        "include_character": false,
+        "include_copyright": false,
         "allow_multiple_subjects": false
       }
     },

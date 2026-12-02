@@ -63,13 +63,15 @@ class Core(unittest.TestCase):
         self.assertEqual(d.check_lazy_status(use_image=True,manual_prompt=None,image=None),['image'])
         self.assertEqual(d.check_lazy_status(use_image=False,manual_prompt='A robot',image=None),[])
         with self.assertRaises(StateError):d.check_lazy_status(use_image=True)
-        with self.assertRaises(StateError):d.check_lazy_status(use_image=False)
+        self.assertEqual(d.check_lazy_status(use_image=False),[])
 
     def test_text_no_image(self):
         out=Designer().compile(compact(DEFAULT),use_image=False,prompt='An armored robot')
         self.assertEqual(len(out),6);self.assertEqual(len(out[0]),5)
         self.assertTrue(all('An armored robot' in p for p in out[0]))
-        with self.assertRaises(StateError):Designer().compile(compact(DEFAULT),use_image=False,prompt=' ')
+        blank=Designer().compile(compact(DEFAULT))
+        self.assertTrue(all(blank[0]))
+        self.assertEqual(blank,Designer().compile(compact(DEFAULT),prompt=' '))
 
     def test_assembly_and_fail_closed(self):
         s=copy.deepcopy(DEFAULT);s['views']=['face_front','clothing_back']
@@ -131,6 +133,10 @@ class Core(unittest.TestCase):
             s['style']=style
             for record in compile_views(s):
                 self.assertIsNone(forbidden.search(record['positive']),record['view_id'])
+        for view in VIEWS:
+            self.assertIsNone(forbidden.search(CONTRACT['view_prompt_defaults'][view]),view)
+        explicit='Requested anatomical illustration.'
+        self.assertIn(explicit,compile_views(s,prompt=explicit)[0]['positive'])
         self.assertNotIn('gloves',CONTRACT['view_prompt_defaults']['hands'])
         self.assertEqual(CONTRACT['view_prompt_defaults']['clothing_front'],'The outfit is flat, front View of the outfit, no human, Remove the person')
         self.assertEqual(CONTRACT['view_prompt_defaults']['clothing_back'],'unworn clothes, The outfit is flat, (from behind:2), back of the outfit, no human, Remove the person')

@@ -57,10 +57,11 @@ def config(raw):
     return validate_schema(load_json(raw),'tagger_config.v1.schema.json')
 
 def manual_text(prompt):
-    if not isinstance(prompt,str) or not prompt.strip(): fail('E_PROMPT_EMPTY','manual_prompt')
+    if prompt is None: return ''
+    if not isinstance(prompt,str): fail('E_TYPE','manual_prompt')
     unicode_check(prompt)
     if len(prompt)>4000 or len(prompt.encode('utf-8'))>16000: fail('E_TEXT_LIMIT','manual_prompt')
-    return prompt
+    return prompt if prompt.strip() else ''
 
 def model_spec(model_id):
     for model in resource('contracts/models.v1.json')['models']:

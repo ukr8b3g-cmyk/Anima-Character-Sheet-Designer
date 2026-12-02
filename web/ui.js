@@ -37,7 +37,7 @@ const EN = {
 const JA = {
   intro: 'キャラクターシートに使うビューを選択', selected: '選択中',
   face_front: '顔・胸', face_left: '横顔・左', body_front: '全身正面', body_left: '左側面', body_back: '全身背面', hands: '両手', feet: '足・履物',
-  face_front_tip: '正面の顔から胸まで', face_left_tip: '人物の解剖学的左側から見た横顔。髪全体から胸まで', body_front_tip: '頭頂から靴底までの全身正面', body_left_tip: 'カメラが人物の解剖学的左側を正面から見る', body_back_tip: '真後ろから見た全身', hands_tip: '左右の手。参照にある手袋を保持', feet_tip: '両足の独立した拡大図。説明した履物と見えているブーツの筒を保持',
+  face_front_tip: '正面の顔から胸まで', face_left_tip: '人物の左側から見た横顔。髪全体から胸まで', body_front_tip: '頭頂から靴底までの全身正面', body_left_tip: 'カメラが人物の左側を正面から見る', body_back_tip: '真後ろから見た全身', hands_tip: '左右の手。参照にある手袋を保持', feet_tip: '両足の独立した拡大図。説明した履物と見えているブーツの筒を保持',
   preset: 'プリセット', five: '標準5ビュー', basic: '基本4面', detail: '7面・ディテール', turnaround: '三面図のみ', single: '1カット', custom: 'カスタム',
   auto: 'Auto', manual: 'Manual', size: '出力サイズ', bodyHeight: '基準高', width: '幅', height: '高さ', returnAuto: 'Autoに戻す', updating: '寸法更新中…',
   customHeight: '基準高を手入力', customHeightChoice: '手入力…',
@@ -93,7 +93,7 @@ Object.assign(JA, {
   garmentTip: '衣服のみを平置き。人物を含めない',
   face_right: '横顔・右', face_3q_left: '左斜め', face_3q_right: '右斜め', face_back: '頭部背面',
   clothing_front: '衣装正面', clothing_back: '衣装背面',
-  face_right_tip: '人物の解剖学的右側から見た横顔。髪全体から胸まで',
+  face_right_tip: '人物の右側から見た横顔。髪全体から胸まで',
   face_3q_left_tip: '人物の左側から45度の斜め正面。頭から胸まで',
   face_3q_right_tip: '人物の右側から45度の斜め正面。頭から胸まで',
   face_back_tip: '真後ろの頭から胸まで。顔を見せない',

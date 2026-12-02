@@ -23,12 +23,13 @@ def filter_tags(tags, cfg, model):
     above.sort(key=lambda t:(-t['score'],t['index']))
     general={t['name'] for t in above if t['category_name']=='general'}
     multi=bool(general & set(POLICY['multiple_subject_tags'])) or len(general & {'1girl','1boy','1other'})>1
-    if multi and cfg['multi_subject_policy']=='block': fail('E_MULTIPLE_SUBJECTS','image','Use a single-character image, or explicitly allow multiple-subject tags.')
+    skip_ambiguous = multi and cfg['multi_subject_policy']=='block'
     excluded=[]; review=[]; kept=[]; identities={'character':[],'copyright':[]}; seen=set()
     omit={t.lower().strip().replace(' ','_') for t in cfg['exclude_tags']}
     for t in above:
         name=t['name']; category=t['category_name']; reason=None
-        if name in seen: reason='duplicate'
+        if skip_ambiguous: reason='multiple_subjects'
+        elif name in seen: reason='duplicate'
         elif name in omit: reason='user_excluded'
         elif category in identities and cfg['include_'+category]:
             if len(identities[category])<8: identities[category].append(name); seen.add(name); continue
@@ -53,7 +54,6 @@ def filter_tags(tags, cfg, model):
 def build_profile(tags,cfg,model,image_hash):
     f=filter_tags(tags,cfg,model)
     appearance=[tag for g in GROUPS for tag in f['groups'][g]+f['user_additions'].get(g,[])]
-    if not appearance: fail('E_APPEARANCE_EMPTY','image','No accepted appearance tags. Review tags and add necessary features in Advanced.')
     all_tags=appearance+f['identity_labels']['character']+f['identity_labels']['copyright']
     prompt=', '.join(literal(t) for t in all_tags)
     p=dict(schema_version=1,kind='anima_appearance_profile',source_mode='image_tags',image_hash=image_hash,model_id=model['id'],model_sha256=model['sha256'],preprocess_revision=model['preprocess_revision'],filter_revision=POLICY['revision'],prompt_sha256=sha_text(prompt),groups=f['groups'],identity_labels=f['identity_labels'],user_additions=f['user_additions'],review_count=len(f['review']))

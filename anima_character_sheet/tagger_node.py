@@ -34,13 +34,12 @@ class AnimaImageTagger:
             'optional':{'manual_prompt':('STRING',{'forceInput':True,'lazy':True}),'image':('IMAGE',{'lazy':True}),'mask':('MASK',{'lazy':True}),
             'include_character':('BOOLEAN',{'default':False,'tooltip':'Include detected character names in portrait/body prompts. Default OFF.'}),
             'include_copyright':('BOOLEAN',{'default':False,'tooltip':'Include detected series names in portrait/body prompts. Default OFF.'}),
-            'allow_multiple_subjects':('BOOLEAN',{'default':False,'tooltip':'Allow multiple detected subjects. Their appearance may mix. Default OFF.'})}}
+            'allow_multiple_subjects':('BOOLEAN',{'default':False,'tooltip':'Include automatic tags when multiple subjects are detected. If off, skip those tags and continue.'})}}
 
     def check_lazy_status(self,use_image=False,**kwargs):
         if type(use_image) is not bool: fail('E_TYPE','use_image')
         if not use_image:
-            if 'manual_prompt' not in kwargs: fail('E_PROMPT_EMPTY','manual_prompt')
-            return ['manual_prompt'] if kwargs['manual_prompt'] is None else []
+            return ['manual_prompt'] if 'manual_prompt' in kwargs and kwargs['manual_prompt'] is None else []
         if 'image' not in kwargs: fail('E_IMAGE_MISSING','image','Connect Load Image to the image input.')
         return [k for k in ('image','mask') if k in kwargs and kwargs[k] is None]
 

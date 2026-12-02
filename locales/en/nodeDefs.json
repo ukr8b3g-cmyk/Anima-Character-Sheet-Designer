@@ -43,7 +43,7 @@
       },
       "allow_multiple_subjects": {
         "name": "Allow multiple subjects",
-        "tooltip": "Allow analysis of multiple subjects. Their features may mix. Default OFF."
+        "tooltip": "Include automatic tags when multiple subjects are detected. If off, skip those tags and continue."
       }
     },
     "outputs": {
@@ -166,7 +166,7 @@
       },
       "allow_multiple_subjects": {
         "name": "Allow multiple subjects",
-        "tooltip": "Allow analysis of multiple subjects. Their features may mix. Default OFF."
+        "tooltip": "Include automatic tags when multiple subjects are detected. If off, skip those tags and continue."
       },
       "value": {
         "name": "Use Image Input",

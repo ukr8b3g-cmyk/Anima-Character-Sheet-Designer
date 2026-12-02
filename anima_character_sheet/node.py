@@ -38,16 +38,16 @@ class AnimaCharacterSheetDesigner:
         try:
             state=parse_state(state_json,runtime_max()); compile_views(state,base_seed)
             if isinstance(prompt,str):
-                manual_text(prompt)
+                prompt=manual_text(prompt)
                 if profile_json: parse_profile(profile_json,prompt)
             return True
         except StateError as exc: return str(exc)
 
     def compile(self,state_json,base_seed=42,prompt=None,profile_json='',workflow_prompt=None,unique_id=None,**legacy):
         old=(workflow_prompt or {}).get(str(unique_id),{}).get('inputs',{})
-        if legacy.get('use_image') or legacy.get('character_image') is not None or old.get('use_image') not in (None,False) or any(k in old for k in ('character_image','reference_mask')):
+        if legacy.get('use_image') or legacy.get('character_image') is not None or old.get('use_image') not in (None,False) or any(old.get(k) is not None for k in ('character_image','reference_mask')):
             fail('E_LEGACY_REFERENCE_REMOVED','AnimaCharacterSheetDesigner','Use the new Text-or-Image workflow with Anima Image Tagger. Ref Adapter inputs are no longer supported.')
-        state=parse_state(state_json,runtime_max()); manual_text(prompt)
+        state=parse_state(state_json,runtime_max()); prompt=manual_text(prompt)
         p=parse_profile(profile_json,prompt) if profile_json else None
         if p:
             from .tagger_profile import scoped_tags
