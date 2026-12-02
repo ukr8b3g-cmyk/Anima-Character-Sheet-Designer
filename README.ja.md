@@ -1,6 +1,30 @@
 # Anima Character Sheet Designer — v2.0.0
 
-[English](README.md) · [v2.0.0ダウンロード](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases/tag/v2.0.0) · [ワークフロー](examples/Anima-Character-Sheet-Designer-Text-or-Image.json)
+[English](README.md) · [SnapRefワークフロー](examples/WAI-Anima-Turbo-SnapRef-3View.json) · [v2.0.0 ダウンロード](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases/tag/v2.0.0) · [旧版 v1.0.2](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases/tag/v1.0.2) · [全バージョン](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases)
+
+## v2.0の追加モデルとワークフロー
+
+WAI-ANIMA＋Turboを導入済みなら、追加するのは次の2点です。
+
+| 追加するもの | ComfyUI内の配置先 |
+|---|---|
+| [SnapRef v2s PRE1 アダプター](https://huggingface.co/0ppxnhximxr/snapref-v2s/resolve/main/snapref_v2s_pre1.safetensors) | `models/loras/snapref_v2s_pre1.safetensors` |
+| [SnapRefカスタムノード](https://github.com/ArcAnima/SnapRef/tree/main/comfyui_nodes/snapref) | `comfyui_nodes/snapref` フォルダーを `custom_nodes/snapref/` にコピー |
+
+ComfyUIを再起動してブラウザーを再読み込みし、上のワークフローを開きます。**SnapRef (Advanced) → adapter** でPRE1を選びます。
+
+### 生成用モデル
+
+標準テンプレートは **WAI-ANIMA v1.0（base1.0）＋Anima Turbo LoRA v0.2** です。下記のサブフォルダーへ置くか、入力・モデル側サブグラフで導入済みのファイル名へ合わせます。
+
+| テンプレートの生成用ファイル | 配布元 | ComfyUI/models内 |
+|---|---|---|
+| ANIMA/waiANIMA_v10Base10.safetensors | [WAI-ANIMA v1.0](https://civitai.com/models/2544636?modelVersionId=2983680) | diffusion_models |
+| qwen_3_06b_base.safetensors | [Anima TE](https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/text_encoders/qwen_3_06b_base.safetensors) | text_encoders |
+| qwen_image_vae.safetensors | [Anima VAE](https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/vae/qwen_image_vae.safetensors) | vae |
+| anima/anima-turbo-lora-v0.2.safetensors | [Turbo v0.2](https://civitai.com/models/2560840?modelVersionId=2979642) | loras |
+
+初期設定は **LoRA0.7・10ステップ・CFG1.5・Euler／simple**、CLIP typeは `stable_diffusion`。従来のテキスト／タグ版はWebP品質70で保存します。提供されたワークフローの開始設定で、すべてのモデル・キャラクターに最適とは限りません。
 
 ComfyUIで **Anima用のキャラクターシート** を作成します。最大 **13ビューを個別生成して1枚へ合成**。テキスト入力と、**PixAI Tagger v1.0 FP16／WD EVA02 Large v3** による画像のタグ解析を切り替えられます。
 
@@ -39,19 +63,6 @@ v1のワークフローと互換性があります。従来のテキスト／タ
 5. `examples` のJSON、またはReleaseの **Workflow-v2.0.0.zip** を開きます。ZIPには提供されたサンプル画像も入っています。標準の **Load Image** でサンプルか自分の画像を読み込んでください。JSONの隣に画像を置くだけではComfyUIのinputフォルダーには登録されません。
 
 Anima・サブグラフに対応する新しいComfyUIを使ってください。ローカル検証はComfyUI0.43.0／frontend1.57.4です。標準・利用者指定のノード名を保持し、付属サブグラフの操作項目は英語／日本語ロケールへ追従します。
-
-### 生成用モデル
-
-標準テンプレートは **WAI-ANIMA v1.0（base1.0）＋Anima Turbo LoRA v0.2** です。下記のサブフォルダーへ置くか、入力・モデル側サブグラフで導入済みのファイル名へ合わせます。
-
-| テンプレートの生成用ファイル | 配布元 | ComfyUI/models内 |
-|---|---|---|
-| ANIMA/waiANIMA_v10Base10.safetensors | [WAI-ANIMA v1.0](https://civitai.com/models/2544636?modelVersionId=2983680) | diffusion_models |
-| qwen_3_06b_base.safetensors | [Anima TE](https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/text_encoders/qwen_3_06b_base.safetensors) | text_encoders |
-| qwen_image_vae.safetensors | [Anima VAE](https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/vae/qwen_image_vae.safetensors) | vae |
-| anima/anima-turbo-lora-v0.2.safetensors | [Turbo v0.2](https://civitai.com/models/2560840?modelVersionId=2979642) | loras |
-
-初期設定は **LoRA0.7・10ステップ・CFG1.5・Euler／simple**、CLIP typeは `stable_diffusion`。従来のテキスト／タグ版はWebP品質70で保存します。提供されたワークフローの開始設定で、すべてのモデル・キャラクターに最適とは限りません。
 
 ### Taggerモデル：自動取得または手動配置
 

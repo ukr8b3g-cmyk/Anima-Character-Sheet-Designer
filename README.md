@@ -1,6 +1,30 @@
 # Anima Character Sheet Designer — v2.0.0
 
-[日本語](README.ja.md) · [Download v2.0.0](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases/tag/v2.0.0) · [Workflow](examples/Anima-Character-Sheet-Designer-Text-or-Image.json)
+[日本語](README.ja.md) · [SnapRef workflow](examples/WAI-Anima-Turbo-SnapRef-3View.json) · [v2.0.0 downloads](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases/tag/v2.0.0) · [Previous version v1.0.2](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases/tag/v1.0.2) · [All versions](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases)
+
+## v2.0 reference model and workflow
+
+If WAI-ANIMA and Turbo are already installed, add these two components.
+
+| New component | Location under ComfyUI |
+|---|---|
+| [SnapRef v2s PRE1 adapter](https://huggingface.co/0ppxnhximxr/snapref-v2s/resolve/main/snapref_v2s_pre1.safetensors) | `models/loras/snapref_v2s_pre1.safetensors` |
+| [SnapRef custom node](https://github.com/ArcAnima/SnapRef/tree/main/comfyui_nodes/snapref) | Copy the `comfyui_nodes/snapref` folder to `custom_nodes/snapref/` |
+
+Restart ComfyUI, reload the browser and open the workflow linked above. Select PRE1 in **SnapRef (Advanced) → adapter**.
+
+### Generation models
+
+The supplied template uses **WAI-ANIMA v1.0 (base 1.0)** and **Anima Turbo LoRA v0.2**. Keep the subfolders below, or select your actual installed filenames inside the input/model subgraph.
+
+| Template generation file | Source | Under ComfyUI/models |
+|---|---|---|
+| ANIMA/waiANIMA_v10Base10.safetensors | [WAI-ANIMA v1.0](https://civitai.com/models/2544636?modelVersionId=2983680) | diffusion_models |
+| qwen_3_06b_base.safetensors | [Anima TE](https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/text_encoders/qwen_3_06b_base.safetensors) | text_encoders |
+| qwen_image_vae.safetensors | [Anima VAE](https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/vae/qwen_image_vae.safetensors) | vae |
+| anima/anima-turbo-lora-v0.2.safetensors | [Turbo v0.2](https://civitai.com/models/2560840?modelVersionId=2979642) | loras |
+
+Template settings: **LoRA 0.7 · 10 steps · CFG 1.5 · Euler / simple**, CLIP type `stable_diffusion`. The original text/tag template saves WebP at quality70. These are starting settings from the supplied workflow, not guaranteed optimal settings for every model or character.
 
 Create character reference sheets with **Anima** in ComfyUI. Choose up to **13 views**, generate each view independently, then assemble them into one sheet. Use a text description or convert an image into appearance tags with **PixAI Tagger v1.0 FP16** or **WD EVA02 Large v3**.
 
@@ -40,19 +64,6 @@ Faces, clothing, colors, accessories and unseen surfaces may differ from the sou
 5. Open the workflow JSON in `examples`, or download the **Workflow-v2.0.0.zip** asset from the release. That ZIP includes the supplied sample image; load it in the standard **Load Image** node, or choose your own image. Copying an image beside the JSON does not install it into ComfyUI's input directory.
 
 Use a recent ComfyUI with native Anima and subgraph support. Local validation used ComfyUI 0.43.0 / frontend 1.57.4. Standard and user-assigned node titles are retained; the supplied subgraph controls follow English/Japanese locale.
-
-### Generation models
-
-The supplied template uses **WAI-ANIMA v1.0 (base 1.0)** and **Anima Turbo LoRA v0.2**. Keep the subfolders below, or select your actual installed filenames inside the input/model subgraph.
-
-| Template generation file | Source | Under ComfyUI/models |
-|---|---|---|
-| ANIMA/waiANIMA_v10Base10.safetensors | [WAI-ANIMA v1.0](https://civitai.com/models/2544636?modelVersionId=2983680) | diffusion_models |
-| qwen_3_06b_base.safetensors | [Anima TE](https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/text_encoders/qwen_3_06b_base.safetensors) | text_encoders |
-| qwen_image_vae.safetensors | [Anima VAE](https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/vae/qwen_image_vae.safetensors) | vae |
-| anima/anima-turbo-lora-v0.2.safetensors | [Turbo v0.2](https://civitai.com/models/2560840?modelVersionId=2979642) | loras |
-
-Template settings: **LoRA 0.7 · 10 steps · CFG 1.5 · Euler / simple**, CLIP type `stable_diffusion`. The original text/tag template saves WebP at quality70. These are starting settings from the supplied workflow, not guaranteed optimal settings for every model or character.
 
 ### Tagger models: automatic setup or manual installation
 
