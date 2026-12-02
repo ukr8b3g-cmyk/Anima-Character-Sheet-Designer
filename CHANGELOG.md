@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.0
+
+- Add a WAI-ANIMA + Turbo workflow with an optional SnapRef (Advanced) image-reference path and standard PNG output. Start with three body views or select from all 13.
+- Update the editable full-body rear prompt to keep the head aligned with the torso. Existing text/tag workflows remain compatible.
+
 ## 1.0.2
 
 - Prevent duplicate first-time Tagger downloads when separate ComfyUI processes share a model folder. Waiting processes reuse verified files from the first download.

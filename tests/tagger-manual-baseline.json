@@ -71,7 +71,7 @@
           "width": 640,
           "height": 1536,
           "seed": 8269698124800833,
-          "positive": "solo, full body, standing, from behind, head facing away, complete subject visible, a plain white background, Design description: An adult woman with short silver hair, green eyes, a purple coat, black trousers, and white boots."
+          "positive": "solo, full body, standing, complete subject visible, (direct rear view:1.25), (back of head:1.3), facing away, camera directly behind the character. The head faces straight ahead in the same direction as the chest and feet. The back of the hair is centered between the shoulders and completely hides the face. Both shoulders and both heels are equally visible from behind. The head stays straight without turning to either side., a plain white background, Design description: An adult woman with short silver hair, green eyes, a purple coat, black trousers, and white boots."
         }
       ],
       "records_sha256": "2c734ba7f4e3840a9dbf802d2fbc6b0032e8606827ecb84852b493b854c81abf",
@@ -150,7 +150,7 @@
           "width": 640,
           "height": 1536,
           "seed": 8269698124800833,
-          "positive": "solo, full body, standing, from behind, head facing away, complete subject visible, a plain white background, Design description: 1boy, solo, bald, beard, muscular male, black shirt, red pants, boots, (metallic gloves:1.2), score_7"
+          "positive": "solo, full body, standing, complete subject visible, (direct rear view:1.25), (back of head:1.3), facing away, camera directly behind the character. The head faces straight ahead in the same direction as the chest and feet. The back of the hair is centered between the shoulders and completely hides the face. Both shoulders and both heels are equally visible from behind. The head stays straight without turning to either side., a plain white background, Design description: 1boy, solo, bald, beard, muscular male, black shirt, red pants, boots, (metallic gloves:1.2), score_7"
         }
       ],
       "records_sha256": "8881ae99870325e7123129ef57fdf9d87add014492539f0643770941c2314acd",
@@ -221,7 +221,7 @@
           "width": 640,
           "height": 1536,
           "seed": 8269698124800833,
-          "positive": "solo, full body, standing, from behind, head facing away, complete subject visible, a plain white background, Design description: An adult woman with short silver hair, green eyes, a purple coat, black trousers, and white boots."
+          "positive": "solo, full body, standing, complete subject visible, (direct rear view:1.25), (back of head:1.3), facing away, camera directly behind the character. The head faces straight ahead in the same direction as the chest and feet. The back of the hair is centered between the shoulders and completely hides the face. Both shoulders and both heels are equally visible from behind. The head stays straight without turning to either side., a plain white background, Design description: An adult woman with short silver hair, green eyes, a purple coat, black trousers, and white boots."
         }
       ],
       "records_sha256": "eaafe15a487f556f2aedd671a86e65687cfcb703c3d931cc6abdb99b69f076eb",
@@ -292,7 +292,7 @@
           "width": 640,
           "height": 1536,
           "seed": 8269698124800833,
-          "positive": "solo, full body, standing, from behind, head facing away, complete subject visible, a plain white background, Design description: 1boy, solo, bald, beard, muscular male, black shirt, red pants, boots, (metallic gloves:1.2), score_7"
+          "positive": "solo, full body, standing, complete subject visible, (direct rear view:1.25), (back of head:1.3), facing away, camera directly behind the character. The head faces straight ahead in the same direction as the chest and feet. The back of the hair is centered between the shoulders and completely hides the face. Both shoulders and both heels are equally visible from behind. The head stays straight without turning to either side., a plain white background, Design description: 1boy, solo, bald, beard, muscular male, black shirt, red pants, boots, (metallic gloves:1.2), score_7"
         }
       ],
       "records_sha256": "e603dcb33f82ad5d9a4ef6f7ae9e8b4a28f4e59c7b590cc28d79f2090570b33f",
@@ -355,7 +355,7 @@
           "width": 640,
           "height": 1536,
           "seed": 8269698124800833,
-          "positive": "solo, full body, standing, from behind, head facing away, complete subject visible, a plain white background, Design description: An adult woman with short silver hair, green eyes, a purple coat, black trousers, and white boots."
+          "positive": "solo, full body, standing, complete subject visible, (direct rear view:1.25), (back of head:1.3), facing away, camera directly behind the character. The head faces straight ahead in the same direction as the chest and feet. The back of the hair is centered between the shoulders and completely hides the face. Both shoulders and both heels are equally visible from behind. The head stays straight without turning to either side., a plain white background, Design description: An adult woman with short silver hair, green eyes, a purple coat, black trousers, and white boots."
         }
       ],
       "records_sha256": "9a5069492d81b47867da6de2508aae48d234aea44331606cb5a341ce563787cc",
@@ -418,7 +418,7 @@
           "width": 640,
           "height": 1536,
           "seed": 8269698124800833,
-          "positive": "solo, full body, standing, from behind, head facing away, complete subject visible, a plain white background, Design description: 1boy, solo, bald, beard, muscular male, black shirt, red pants, boots, (metallic gloves:1.2), score_7"
+          "positive": "solo, full body, standing, complete subject visible, (direct rear view:1.25), (back of head:1.3), facing away, camera directly behind the character. The head faces straight ahead in the same direction as the chest and feet. The back of the hair is centered between the shoulders and completely hides the face. Both shoulders and both heels are equally visible from behind. The head stays straight without turning to either side., a plain white background, Design description: 1boy, solo, bald, beard, muscular male, black shirt, red pants, boots, (metallic gloves:1.2), score_7"
         }
       ],
       "records_sha256": "6540b55616eb4212d9e76e19984c45401a7482133fb6680e0b84cab601d818e3",
@@ -593,7 +593,7 @@
           "width": 640,
           "height": 1536,
           "seed": 8269698124800833,
-          "positive": "solo, full body, standing, from behind, head facing away, complete subject visible, a plain white background, Design description: An adult woman with short silver hair, green eyes, a purple coat, black trousers, and white boots."
+          "positive": "solo, full body, standing, complete subject visible, (direct rear view:1.25), (back of head:1.3), facing away, camera directly behind the character. The head faces straight ahead in the same direction as the chest and feet. The back of the hair is centered between the shoulders and completely hides the face. Both shoulders and both heels are equally visible from behind. The head stays straight without turning to either side., a plain white background, Design description: An adult woman with short silver hair, green eyes, a purple coat, black trousers, and white boots."
         },
         {
           "view_id": "hands",
@@ -688,7 +688,7 @@
           "width": 640,
           "height": 1536,
           "seed": 8269698124800833,
-          "positive": "solo, full body, standing, from behind, head facing away, complete subject visible, a plain white background, Design description: 1boy, solo, bald, beard, muscular male, black shirt, red pants, boots, (metallic gloves:1.2), score_7"
+          "positive": "solo, full body, standing, complete subject visible, (direct rear view:1.25), (back of head:1.3), facing away, camera directly behind the character. The head faces straight ahead in the same direction as the chest and feet. The back of the hair is centered between the shoulders and completely hides the face. Both shoulders and both heels are equally visible from behind. The head stays straight without turning to either side., a plain white background, Design description: 1boy, solo, bald, beard, muscular male, black shirt, red pants, boots, (metallic gloves:1.2), score_7"
         },
         {
           "view_id": "hands",
@@ -1101,7 +1101,7 @@
           "width": 640,
           "height": 1536,
           "seed": 8269698124800833,
-          "positive": "solo, full body, standing, from behind, head facing away, complete subject visible, a plain white background, Design description: An adult woman with short silver hair, green eyes, a purple coat, black trousers, and white boots."
+          "positive": "solo, full body, standing, complete subject visible, (direct rear view:1.25), (back of head:1.3), facing away, camera directly behind the character. The head faces straight ahead in the same direction as the chest and feet. The back of the hair is centered between the shoulders and completely hides the face. Both shoulders and both heels are equally visible from behind. The head stays straight without turning to either side., a plain white background, Design description: An adult woman with short silver hair, green eyes, a purple coat, black trousers, and white boots."
         },
         {
           "view_id": "clothing_front",
@@ -1244,7 +1244,7 @@
           "width": 640,
           "height": 1536,
           "seed": 8269698124800833,
-          "positive": "solo, full body, standing, from behind, head facing away, complete subject visible, a plain white background, Design description: 1boy, solo, bald, beard, muscular male, black shirt, red pants, boots, (metallic gloves:1.2), score_7"
+          "positive": "solo, full body, standing, complete subject visible, (direct rear view:1.25), (back of head:1.3), facing away, camera directly behind the character. The head faces straight ahead in the same direction as the chest and feet. The back of the hair is centered between the shoulders and completely hides the face. Both shoulders and both heels are equally visible from behind. The head stays straight without turning to either side., a plain white background, Design description: 1boy, solo, bald, beard, muscular male, black shirt, red pants, boots, (metallic gloves:1.2), score_7"
         },
         {
           "view_id": "clothing_front",

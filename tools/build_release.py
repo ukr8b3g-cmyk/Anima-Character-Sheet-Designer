@@ -6,7 +6,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '1.0.2'
+VERSION = '2.0.0'
 FOLDER = 'Anima-Character-Sheet-Designer'
 DEST = ROOT / 'dist'
 DEST.mkdir(exist_ok=True)
@@ -22,7 +22,7 @@ files.extend(ROOT / 'contracts' / name for name in (
     'models.v1.json', 'seed_golden_vectors.json', 'view_contract.v1.json', 'view_scope.v1.json'))
 files = sorted(set(files), key=lambda p: p.relative_to(ROOT).as_posix())
 assert all(p.exists() for p in files)
-assert len(list((ROOT / 'examples').glob('*.json'))) == 1
+assert any((ROOT / 'examples').glob('*.json'))
 assert not any(p.suffix in ('.onnx', '.safetensors', '.log') for p in files)
 
 def archive(path, entries):

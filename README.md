@@ -1,6 +1,6 @@
-# Anima Character Sheet Designer — v1.0.2
+# Anima Character Sheet Designer — v2.0.0
 
-[日本語](README.ja.md) · [Download v1.0.2](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases/tag/v1.0.2) · [Workflow](examples/Anima-Character-Sheet-Designer-Text-or-Image.json)
+[日本語](README.ja.md) · [Download v2.0.0](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases/tag/v2.0.0) · [Workflow](examples/Anima-Character-Sheet-Designer-Text-or-Image.json)
 
 Create character reference sheets with **Anima** in ComfyUI. Choose up to **13 views**, generate each view independently, then assemble them into one sheet. Use a text description or convert an image into appearance tags with **PixAI Tagger v1.0 FP16** or **WD EVA02 Large v3**.
 
@@ -9,11 +9,15 @@ The familiar sheet controls build on the author's [MOSS-Image](https://github.co
 
 ![Example character sheet](docs/images/example-sheet.webp)
 
-## Important: image input still produces a new T2I image
+## SnapRef image reference (v2)
 
-**Image → local Tagger → appearance tags → new Anima generations → assembled sheet.**
+The [WAI-ANIMA + Turbo workflow](examples/WAI-Anima-Turbo-SnapRef-3View.json) starts with full-body front, side and back views. In the Designer's view selector, choose a preset or select any of the 13 views: six head angles, three full-body angles, clothing front/back, hands and footwear. Each selected view uses the same model path. We tested SnapRef on and off on the GPU with the three full-body views.
 
-Unlike the H3 and Qwen workflows, this template does **not** pass the image to the generator as a visual reference or edit its pixels. It is closest to the MOSS version's image-to-description approach, using **tags** rather than a vision-language description. The previous Ref Adapter route is not used.
+1. Install the [SnapRef custom node for Anima](https://github.com/ArcAnima/SnapRef/tree/main/comfyui_nodes/snapref). Extract the [official ZIP](https://github.com/ArcAnima/SnapRef/archive/refs/heads/main.zip) and copy its `comfyui_nodes/snapref` folder to `ComfyUI/custom_nodes/snapref/`.
+2. Put [snapref_v2s_pre1.safetensors](https://huggingface.co/0ppxnhximxr/snapref-v2s/blob/main/snapref_v2s_pre1.safetensors) in `ComfyUI/models/loras/`. Restart ComfyUI, reload the browser and open the workflow. It uses **SnapRef (Advanced)** in **Character & Style** mode (`cs`). Select the PRE1 file in its **adapter** field.
+3. Choose a reference in **Load Image**. In **SnapRef ON / OFF**, turn the switch **on** to use the image and its appearance tags, or **off** to use the tags alone. Run the workflow. The standard **Save Image** node saves all selected views together as a PNG.
+
+Existing v1 workflows remain compatible. The original text/tag workflow can run without SnapRef. The default full-body back prompt now asks for a direct rear view showing the back of the head and both heels. You can edit it in **Prompts**.
 
 Faces, clothing, colors, accessories and unseen surfaces may differ from the source. Character/series tags can also bring a familiar costume into the result. This is not an exact image-reproduction workflow.
 
@@ -26,9 +30,9 @@ Faces, clothing, colors, accessories and unseen surfaces may differ from the sou
    ```
 
 2. Using **ComfyUI's Python environment**, install `requirements.txt` if those packages are missing. Image tagging also requires either `onnxruntime` for CPU, or a compatible `onnxruntime-gpu` setup for CUDA. Use one ONNX Runtime package, not both. These Python dependencies are not installed automatically by the node.
-3. Install [Save WEBP Meta](https://github.com/ukr8b3g-cmyk/ComfyUI-save-webp-meta-node), which the supplied workflow uses. The LoRA loader is a standard ComfyUI node; rgthree and Anima Ref Adapter are not required.
+3. Install [Save WEBP Meta](https://github.com/ukr8b3g-cmyk/ComfyUI-save-webp-meta-node), for the original text/tag workflow. The LoRA loader is a standard ComfyUI node; rgthree and Anima Ref Adapter are not required.
 4. Download the generation files listed below. Restart ComfyUI and reload the browser after installation/updates.
-5. Open the workflow JSON in `examples`, or download the **Workflow-v1.0.2.zip** asset from the release. That ZIP includes the supplied sample image; load it in the standard **Load Image** node, or choose your own image. Copying an image beside the JSON does not install it into ComfyUI's input directory.
+5. Open the workflow JSON in `examples`, or download the **Workflow-v2.0.0.zip** asset from the release. That ZIP includes the supplied sample image; load it in the standard **Load Image** node, or choose your own image. Copying an image beside the JSON does not install it into ComfyUI's input directory.
 
 Use a recent ComfyUI with native Anima and subgraph support. Local validation used ComfyUI 0.43.0 / frontend 1.57.4. Standard and user-assigned node titles are retained; the supplied subgraph controls follow English/Japanese locale.
 
@@ -43,7 +47,7 @@ The supplied template uses **WAI-ANIMA v1.0 (base 1.0)** and **Anima Turbo LoRA 
 | qwen_image_vae.safetensors | [Anima VAE](https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/vae/qwen_image_vae.safetensors) | vae |
 | anima/anima-turbo-lora-v0.2.safetensors | [Turbo v0.2](https://civitai.com/models/2560840?modelVersionId=2979642) | loras |
 
-Template settings: **LoRA 0.7 · 10 steps · CFG 1.5 · Euler / simple**, CLIP type `stable_diffusion`. The template saves WebP at quality70. These are starting settings from the supplied workflow, not guaranteed optimal settings for every model or character.
+Template settings: **LoRA 0.7 · 10 steps · CFG 1.5 · Euler / simple**, CLIP type `stable_diffusion`. The original text/tag template saves WebP at quality70. These are starting settings from the supplied workflow, not guaranteed optimal settings for every model or character.
 
 ### Tagger models: automatic setup or manual installation
 
@@ -138,7 +142,7 @@ Choose views directly or select a preset: Standard5, Basic4, Turnaround3, Single
 
 Explicit clothing/hand/footwear choices remove incompatible automatic appearance tags from the affected views. **Auto** retains the extracted outfit, including mixed garment layers. Your manual text, Part prompts, additional tags and original analysis results are preserved. These choices guide generation; they do not guarantee the exact garment or viewpoint.
 
-**Auto / Manual output size controls the finished sheet.** Each view is generated separately, and Assemble places it into the selected layout. The mannequin guide is a composition preview and is not sent to Anima. These supplied UI screenshots were captured during preview development; the released node displays v1.0.2.
+**Auto / Manual output size controls the finished sheet.** Each view is generated separately, and Assemble places it into the selected layout. The mannequin guide is a composition preview and is not sent to Anima. These supplied UI screenshots were captured during preview development; the released node displays v2.0.0.
 
 ### Part prompts: add an appearance instruction
 

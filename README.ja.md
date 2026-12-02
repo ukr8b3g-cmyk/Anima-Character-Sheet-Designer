@@ -1,6 +1,6 @@
-# Anima Character Sheet Designer — v1.0.2
+# Anima Character Sheet Designer — v2.0.0
 
-[English](README.md) · [v1.0.2ダウンロード](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases/tag/v1.0.2) · [ワークフロー](examples/Anima-Character-Sheet-Designer-Text-or-Image.json)
+[English](README.md) · [v2.0.0ダウンロード](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases/tag/v2.0.0) · [ワークフロー](examples/Anima-Character-Sheet-Designer-Text-or-Image.json)
 
 ComfyUIで **Anima用のキャラクターシート** を作成します。最大 **13ビューを個別生成して1枚へ合成**。テキスト入力と、**PixAI Tagger v1.0 FP16／WD EVA02 Large v3** による画像のタグ解析を切り替えられます。
 
@@ -8,11 +8,15 @@ ComfyUIで **Anima用のキャラクターシート** を作成します。最�
 
 ![キャラクターシートの生成例](docs/images/example-sheet.webp)
 
-## 重要：画像入力でも新しいT2I画像を生成します
+## SnapRefによる画像参照（v2）
 
-**入力画像 → ローカルTagger → 外観タグ → Animaで各ビューを新規T2I生成 → シートへ合成**
+[WAI-ANIMA＋Turbo用ワークフロー](examples/WAI-Anima-Turbo-SnapRef-3View.json)の初期値は全身の正面・横・背面です。Designer上部のビュー選択欄 でプリセットを替えるか、顔6方向・全身3方向・衣装の前後・手・履物の計13ビューから選べます。選んだビューすべてに同じモデル設定が適用されます。SnapRefオン・オフのGPU生成は全身3面で確認しました。
 
-H3版・Qwen版のように元画像を描画モデルへ直接参照させたり、画素を編集したりする方式ではありません。MOSS版の「画像を文章化してから生成」に近く、Anima版では **タグ** を使います。以前のRef Adapter経路は使いません。
+1. [Anima用SnapRefカスタムノード](https://github.com/ArcAnima/SnapRef/tree/main/comfyui_nodes/snapref)を追加します。[公式ZIP](https://github.com/ArcAnima/SnapRef/archive/refs/heads/main.zip)を展開し、中の `comfyui_nodes/snapref` フォルダーを `ComfyUI/custom_nodes/snapref/` に配置します。
+2. [snapref_v2s_pre1.safetensors](https://huggingface.co/0ppxnhximxr/snapref-v2s/blob/main/snapref_v2s_pre1.safetensors)を `ComfyUI/models/loras/` に置き、ComfyUIを再起動してブラウザーを再読み込みします。ワークフローで使うノードは **SnapRef (Advanced)** です。**adapter** にPRE1を選び、**mode** はキャラクターと画風の両方を参照する `cs` を使います。
+3. **Load Image** で参照画像を選びます。**SnapRef ON / OFF** をオンにすると画像と外観タグ、オフにすると外観タグだけで生成します。選んだビューは標準の **Save Image（画像を保存）** で1枚のPNGにまとまります。
+
+v1のワークフローと互換性があります。従来のテキスト／タグ版はSnapRefの追加導入なしで使えます。全身背面の既定文は、頭と胴体が真後ろを向き、後頭部と両かかとが見える指定に更新しました。**Prompts** タブから編集できます。
 
 顔・衣装・色・装飾・画像に写っていない背面などは変わる場合があります。キャラクター名・作品名のタグから既知の衣装へ引っ張られる場合もあります。元画像の忠実な再現を保証するものではありません。
 
@@ -25,9 +29,9 @@ H3版・Qwen版のように元画像を描画モデルへ直接参照させた�
    ```
 
 2. 不足している場合は **ComfyUIのPython環境** に `requirements.txt` の依存を入れます。画像解析にはCPU用の `onnxruntime`、またはCUDAに対応した `onnxruntime-gpu` も必要です。両方は入れず、環境に合う片方を使ってください。ノードがPython依存を自動導入することはありません。
-3. 付属ワークフロー用の [Save WEBP Meta](https://github.com/ukr8b3g-cmyk/ComfyUI-save-webp-meta-node) を導入します。LoRA読込は標準ノードです。rgthree・Anima Ref Adapterは不要です。
+3. 従来のテキスト／タグ版を使う場合は [Save WEBP Meta](https://github.com/ukr8b3g-cmyk/ComfyUI-save-webp-meta-node) を導入します。LoRA読込は標準ノードです。rgthree・Anima Ref Adapterは不要です。
 4. 下表の生成用モデルを導入します。インストール・更新後はComfyUIを再起動し、ブラウザーを再読込します。
-5. `examples` のJSON、またはReleaseの **Workflow-v1.0.2.zip** を開きます。ZIPには提供されたサンプル画像も入っています。標準の **Load Image** でサンプルか自分の画像を読み込んでください。JSONの隣に画像を置くだけではComfyUIのinputフォルダーには登録されません。
+5. `examples` のJSON、またはReleaseの **Workflow-v2.0.0.zip** を開きます。ZIPには提供されたサンプル画像も入っています。標準の **Load Image** でサンプルか自分の画像を読み込んでください。JSONの隣に画像を置くだけではComfyUIのinputフォルダーには登録されません。
 
 Anima・サブグラフに対応する新しいComfyUIを使ってください。ローカル検証はComfyUI0.43.0／frontend1.57.4です。標準・利用者指定のノード名を保持し、付属サブグラフの操作項目は英語／日本語ロケールへ追従します。
 
@@ -42,7 +46,7 @@ Anima・サブグラフに対応する新しいComfyUIを使ってください�
 | qwen_image_vae.safetensors | [Anima VAE](https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/vae/qwen_image_vae.safetensors) | vae |
 | anima/anima-turbo-lora-v0.2.safetensors | [Turbo v0.2](https://civitai.com/models/2560840?modelVersionId=2979642) | loras |
 
-初期設定は **LoRA0.7・10ステップ・CFG1.5・Euler／simple**、CLIP typeは `stable_diffusion`。テンプレートはWebP品質70で保存します。提供されたワークフローの開始設定で、すべてのモデル・キャラクターに最適とは限りません。
+初期設定は **LoRA0.7・10ステップ・CFG1.5・Euler／simple**、CLIP typeは `stable_diffusion`。従来のテキスト／タグ版はWebP品質70で保存します。提供されたワークフローの開始設定で、すべてのモデル・キャラクターに最適とは限りません。
 
 ### Taggerモデル：自動取得または手動配置
 
@@ -137,7 +141,7 @@ CSVはモデルの出力番号とタグ名を対応付ける専用辞書です�
 
 衣装型・手・履物を明示すると、対応ビューで設定に反する自動外観タグを除外します。**Auto** は重ね着も含め、抽出した衣装を保持します。手動入力文・Part prompts・追加タグ・元の解析結果は保持します。生成を誘導する指定であり、衣装や向きの完全な再現を保証するものではありません。
 
-**Auto／Manualの出力サイズは完成シートの寸法** です。各ビューを別々に生成してAssembleで配置します。人形のガイドは合成配置のプレビューで、Animaへ送りません。掲載画面は開発中に提供されたもので、製品ノードの版表示はv1.0.2です。
+**Auto／Manualの出力サイズは完成シートの寸法** です。各ビューを別々に生成してAssembleで配置します。人形のガイドは合成配置のプレビューで、Animaへ送りません。掲載画面は開発中に提供されたもので、製品ノードの版表示はv2.0.0です。
 
 ### Part prompts：部位への追加指示
 

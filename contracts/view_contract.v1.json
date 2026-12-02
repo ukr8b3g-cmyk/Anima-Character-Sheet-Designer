@@ -481,7 +481,7 @@
     "face_back": "close-up, (from behind:2), back of head, head and shoulders",
     "body_front": "full body, standing, front view, neutral pose, complete subject visible",
     "body_left": "full body, standing, profile, facing image-right, complete subject visible",
-    "body_back": "full body, standing, from behind, head facing away, complete subject visible",
+    "body_back": "full body, standing, complete subject visible, (direct rear view:1.25), (back of head:1.3), facing away, camera directly behind the character. The head faces straight ahead in the same direction as the chest and feet. The back of the hair is centered between the shoulders and completely hides the face. Both shoulders and both heels are equally visible from behind. The head stays straight without turning to either side.",
     "clothing_front": "The outfit is flat, front View of the outfit, no human, Remove the person",
     "clothing_back": "unworn clothes, The outfit is flat, (from behind:2), back of the outfit, no human, Remove the person",
     "hands": "hands, close-up, one left hand and one right hand, cropped at wrists, complete fingers",
