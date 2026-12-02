@@ -1,6 +1,6 @@
-# Anima Character Sheet Designer — v2.0.0
+# Anima Character Sheet Designer — v2.0.1
 
-[日本語](README.ja.md) · [SnapRef workflow](examples/WAI-Anima-Turbo-SnapRef-3View.json) · [v2.0.0 downloads](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases/tag/v2.0.0) · [Previous version v1.0.2](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases/tag/v1.0.2) · [All versions](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases)
+[日本語](README.ja.md) · [SnapRef workflow](examples/WAI-Anima-Turbo-SnapRef-3View.json) · [Release downloads](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases) · [Previous version v1.0.2](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases/tag/v1.0.2)
 
 ## v2.0 reference model and workflow
 
@@ -39,7 +39,7 @@ The [WAI-ANIMA + Turbo workflow](examples/WAI-Anima-Turbo-SnapRef-3View.json) st
 
 1. Install the [SnapRef custom node for Anima](https://github.com/ArcAnima/SnapRef/tree/main/comfyui_nodes/snapref). Extract the [official ZIP](https://github.com/ArcAnima/SnapRef/archive/refs/heads/main.zip) and copy its `comfyui_nodes/snapref` folder to `ComfyUI/custom_nodes/snapref/`.
 2. Put [snapref_v2s_pre1.safetensors](https://huggingface.co/0ppxnhximxr/snapref-v2s/blob/main/snapref_v2s_pre1.safetensors) in `ComfyUI/models/loras/`. Restart ComfyUI, reload the browser and open the workflow. It uses **SnapRef (Advanced)** in **Character & Style** mode (`cs`). Select the PRE1 file in its **adapter** field.
-3. Choose the reference in **Load Image**. For image-only generation, turn **SnapRef ON / OFF** on, set the Tagger to manual input and leave the manual prompt empty. In the supplied **cs** mode no trigger word or reference caption is needed. The Designer supplies the view directions. Turn image tagging on if you also want appearance tags. In **style** mode, describe the intended character because the reference supplies only the style.
+3. Choose the reference in **Load Image**. For image-only generation in v2.0.1 or later, turn **SnapRef ON / OFF** on, set the Tagger to manual input and leave the manual prompt empty. In the supplied **cs** mode no trigger word or reference caption is needed. The Designer supplies the view directions. Turn image tagging on if you also want appearance tags. In **style** mode, describe the intended character because the reference supplies only the style.
 4. With SnapRef off, use image tagging or enter a description to specify a character. With both off and the manual prompt blank, generation uses just the view and part instructions. If multiple subjects are detected with multiple-subject tags disabled, automatic appearance tags are skipped and explicit part instructions still apply. The standard **Save Image** node saves the sheet.
 
 The SnapRef example starts with character and series name tags off. With both SnapRef and image tagging on, the adapter supplies visual features and the Tagger supplies appearance text. If inferred tags change the outfit, switch off tagging to use the reference alone.
@@ -61,7 +61,7 @@ Faces, clothing, colors, accessories and unseen surfaces may differ from the sou
 2. Using **ComfyUI's Python environment**, install `requirements.txt` if those packages are missing. Image tagging also requires either `onnxruntime` for CPU, or a compatible `onnxruntime-gpu` setup for CUDA. Use one ONNX Runtime package, not both. These Python dependencies are not installed automatically by the node.
 3. Install [Save WEBP Meta](https://github.com/ukr8b3g-cmyk/ComfyUI-save-webp-meta-node), for the original text/tag workflow. The LoRA loader is a standard ComfyUI node; rgthree and Anima Ref Adapter are not required.
 4. Download the generation files listed below. Restart ComfyUI and reload the browser after installation/updates.
-5. Open the workflow JSON in `examples`, or download the **Workflow-v2.0.0.zip** asset from the release. That ZIP includes the supplied sample image; load it in the standard **Load Image** node, or choose your own image. Copying an image beside the JSON does not install it into ComfyUI's input directory.
+5. Open the workflow JSON in `examples`, or download the **Workflow ZIP** for your installed version. That ZIP includes the supplied sample image; load it in the standard **Load Image** node, or choose your own image. Copying an image beside the JSON does not install it into ComfyUI's input directory.
 
 Use a recent ComfyUI with native Anima and subgraph support. Local validation used ComfyUI 0.43.0 / frontend 1.57.4. Standard and user-assigned node titles are retained; the supplied subgraph controls follow English/Japanese locale.
 
@@ -158,7 +158,7 @@ Choose views directly or select a preset: Standard5, Basic4, Turnaround3, Single
 
 Explicit clothing/hand/footwear choices remove incompatible automatic appearance tags from the affected views. **Auto** retains the extracted outfit, including mixed garment layers. Your manual text, Part prompts, additional tags and original analysis results are preserved. These choices guide generation; they do not guarantee the exact garment or viewpoint.
 
-**Auto / Manual output size controls the finished sheet.** Each view is generated separately, and Assemble places it into the selected layout. The mannequin guide is a composition preview and is not sent to Anima. These supplied UI screenshots were captured during preview development; the released node displays v2.0.0.
+**Auto / Manual output size controls the finished sheet.** Each view is generated separately, and Assemble places it into the selected layout. The mannequin guide is a composition preview and is not sent to Anima. These UI screenshots were captured during preview development.
 
 ### Part prompts: add an appearance instruction
 

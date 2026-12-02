@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.1
+
+- Fix reference-only SnapRef workflows that stopped when the manual prompt was empty. The supplied three-view workflow starts with a blank prompt.
+- Continue with the view and part instructions when automatic appearance tags are skipped because multiple subjects were detected.
+
 ## 2.0.0
 
 - Add a WAI-ANIMA + Turbo workflow with an optional SnapRef (Advanced) image-reference path and standard PNG output. Start with three body views or select from all 13.

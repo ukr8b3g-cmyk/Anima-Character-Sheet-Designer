@@ -1,6 +1,6 @@
-# Anima Character Sheet Designer — v2.0.0
+# Anima Character Sheet Designer — v2.0.1
 
-[English](README.md) · [SnapRefワークフロー](examples/WAI-Anima-Turbo-SnapRef-3View.json) · [v2.0.0 ダウンロード](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases/tag/v2.0.0) · [旧版 v1.0.2](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases/tag/v1.0.2) · [全バージョン](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases)
+[English](README.md) · [SnapRefワークフロー](examples/WAI-Anima-Turbo-SnapRef-3View.json) · [リリース一覧・ダウンロード](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases) · [旧版 v1.0.2](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases/tag/v1.0.2)
 
 ## v2.0の追加モデルとワークフロー
 
@@ -38,7 +38,7 @@ ComfyUIで **Anima用のキャラクターシート** を作成します。最�
 
 1. [Anima用SnapRefカスタムノード](https://github.com/ArcAnima/SnapRef/tree/main/comfyui_nodes/snapref)を追加します。[公式ZIP](https://github.com/ArcAnima/SnapRef/archive/refs/heads/main.zip)を展開し、中の `comfyui_nodes/snapref` フォルダーを `ComfyUI/custom_nodes/snapref/` に配置します。
 2. [snapref_v2s_pre1.safetensors](https://huggingface.co/0ppxnhximxr/snapref-v2s/blob/main/snapref_v2s_pre1.safetensors)を `ComfyUI/models/loras/` に置き、ComfyUIを再起動してブラウザーを再読み込みします。ワークフローで使うノードは **SnapRef (Advanced)** です。**adapter** にPRE1を選び、**mode** はキャラクターと画風の両方を参照する `cs` を使います。
-3. **Load Image** で参照画像を選びます。画像だけで作るときは **SnapRef ON / OFF** をオン、Taggerを手入力にして、人物の入力欄を空欄にします。付属の **cs** モードではトリガー語も参照画像のキャプションも不要です。向きはDesignerが指定します。画像タグも使いたい場合はTaggerの画像解析をオンにします。**style** モードでは画風だけを参照するので、描きたい人物を文章で指定します。
+3. **Load Image** で参照画像を選びます。v2.0.1以降で画像だけを使う場合は **SnapRef ON / OFF** をオンにします。Taggerを手入力に切り替え、人物の入力欄を空欄にします。付属の **cs** モードではトリガー語も参照画像のキャプションも不要です。向きはDesignerが指定します。画像タグも使いたい場合はTaggerの画像解析をオンにします。**style** モードでは画風だけを参照するので、描きたい人物を文章で指定します。
 4. SnapRefがオフのときは、画像タグか手入力で人物を指定できます。両方オフで手入力も空なら、ビューと部位の指示だけで生成します。複数被写体を検出して複数被写体タグが無効なら、自動タグを省き、指定した部位の指示で続行します。結果は標準の **Save Image** で保存します。
 
 SnapRef用のサンプルでは人物名・作品名の自動採用を初期値でオフにしています。SnapRefと画像タグを両方オンにすると、参照画像に加えて推定した外観タグが生成に使われます。衣装が引っ張られる場合は画像タグをオフにして参照画像だけで生成できます。
@@ -60,7 +60,7 @@ v1のワークフローと互換性があります。従来のテキスト／タ
 2. 不足している場合は **ComfyUIのPython環境** に `requirements.txt` の依存を入れます。画像解析にはCPU用の `onnxruntime`、またはCUDAに対応した `onnxruntime-gpu` も必要です。両方は入れず、環境に合う片方を使ってください。ノードがPython依存を自動導入することはありません。
 3. 従来のテキスト／タグ版を使う場合は [Save WEBP Meta](https://github.com/ukr8b3g-cmyk/ComfyUI-save-webp-meta-node) を導入します。LoRA読込は標準ノードです。rgthree・Anima Ref Adapterは不要です。
 4. 下表の生成用モデルを導入します。インストール・更新後はComfyUIを再起動し、ブラウザーを再読込します。
-5. `examples` のJSON、またはReleaseの **Workflow-v2.0.0.zip** を開きます。ZIPには提供されたサンプル画像も入っています。標準の **Load Image** でサンプルか自分の画像を読み込んでください。JSONの隣に画像を置くだけではComfyUIのinputフォルダーには登録されません。
+5. `examples` のJSON、または導入したバージョンの **ワークフローZIP** を開きます。ZIPには提供されたサンプル画像も入っています。標準の **Load Image** でサンプルか自分の画像を読み込んでください。JSONの隣に画像を置くだけではComfyUIのinputフォルダーには登録されません。
 
 Anima・サブグラフに対応する新しいComfyUIを使ってください。ローカル検証はComfyUI0.43.0／frontend1.57.4です。標準・利用者指定のノード名を保持し、付属サブグラフの操作項目は英語／日本語ロケールへ追従します。
 
@@ -157,7 +157,7 @@ CSVはモデルの出力番号とタグ名を対応付ける専用辞書です�
 
 衣装型・手・履物を明示すると、対応ビューで設定に反する自動外観タグを除外します。**Auto** は重ね着も含め、抽出した衣装を保持します。手動入力文・Part prompts・追加タグ・元の解析結果は保持します。生成を誘導する指定であり、衣装や向きの完全な再現を保証するものではありません。
 
-**Auto／Manualの出力サイズは完成シートの寸法** です。各ビューを別々に生成してAssembleで配置します。人形のガイドは合成配置のプレビューで、Animaへ送りません。掲載画面は開発中に提供されたもので、製品ノードの版表示はv2.0.0です。
+**Auto／Manualの出力サイズは完成シートの寸法** です。各ビューを別々に生成してAssembleで配置します。人形のガイドは合成配置のプレビューで、Animaへ送りません。掲載画面は開発中のものです。
 
 ### Part prompts：部位への追加指示
 

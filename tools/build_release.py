@@ -6,7 +6,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '2.0.0'
+VERSION = '2.0.1'
 FOLDER = 'Anima-Character-Sheet-Designer'
 DEST = ROOT / 'dist'
 DEST.mkdir(exist_ok=True)
