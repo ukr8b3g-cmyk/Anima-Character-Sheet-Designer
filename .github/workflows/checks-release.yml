@@ -39,11 +39,23 @@ jobs:
         with:
           script: |
             const fs = require('fs');
+            const release = { ...context.repo, release_id: context.payload.release.id };
+            const assets = await github.paginate(github.rest.repos.listReleaseAssets, release);
             for (const name of fs.readdirSync('dist').sort()) {
-              await github.rest.repos.uploadReleaseAsset({
-                ...context.repo,
-                release_id: context.payload.release.id,
-                name,
-                data: fs.readFileSync(`dist/${name}`)
+              const data = fs.readFileSync(`dist/${name}`);
+              const existing = assets.find(asset => asset.name === name);
+              if (!existing) {
+                await github.rest.repos.uploadReleaseAsset({ ...release, name, data });
+                continue;
+              }
+              const response = await github.rest.repos.getReleaseAsset({
+                ...context.repo, asset_id: existing.id, headers: { accept: 'application/octet-stream' }
               });
+              const published = Buffer.from(response.data);
+              // Windows and Linux builds can use different line endings in the checksum manifest.
+              const manifestText = bytes => bytes.toString('utf8').replace(/\r\n/g, '\n');
+              if (!published.equals(data) && !(name === 'SHA256SUMS.txt' && manifestText(published) === manifestText(data))) {
+                throw new Error(`Release asset differs from build: ${name}`);
+              }
+              core.info(`Verified existing release asset: ${name}`);
             }
