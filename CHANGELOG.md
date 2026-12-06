@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.2
+
+- Correct English and Japanese view help so the visible side matches the selected screen direction.
+
 ## 2.0.1
 
 - Fix reference-only SnapRef workflows that stopped when the manual prompt was empty. The supplied three-view workflow starts with a blank prompt.

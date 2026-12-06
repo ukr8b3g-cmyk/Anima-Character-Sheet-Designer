@@ -1,6 +1,6 @@
-# Anima Character Sheet Designer — v2.0.1
+# Anima Character Sheet Designer — v2.0.2
 
-[English](README.md) · [SnapRefワークフロー](examples/WAI-Anima-Turbo-SnapRef-3View.json) · [リリース一覧・ダウンロード](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases) · [旧版 v1.0.2](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases/tag/v1.0.2)
+[English](README.md) · [SnapRefワークフロー](examples/WAI-Anima-Turbo-SnapRef-3View.json) · [v2.0.2 ダウンロード](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases/tag/v2.0.2) · [旧版 v2.0.1](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases/tag/v2.0.1) · [全バージョン](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases)
 
 ## v2.0の追加モデルとワークフロー
 
