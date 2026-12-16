@@ -654,8 +654,8 @@
         -320
       ],
       "size": [
-        340,
-        460
+        440,
+        590
       ],
       "flags": {},
       "order": 7,
@@ -696,7 +696,7 @@
         "Node name for S&R": "SnapRef"
       },
       "widgets_values": [
-        "snapref_v2s_pre1.safetensors",
+        "snapref_v3_fp8.safetensors",
         "cs",
         false,
         1.0,
@@ -711,7 +711,8 @@
         1.0,
         1.0,
         1.0,
-        1.0
+        1.0,
+        false
       ]
     },
     {

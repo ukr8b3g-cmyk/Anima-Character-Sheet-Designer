@@ -1,17 +1,17 @@
-# Anima Character Sheet Designer — v2.0.2
+# Anima Character Sheet Designer — v2.0.3
 
-[日本語](README.ja.md) · [SnapRef workflow](examples/WAI-Anima-Turbo-SnapRef-3View.json) · [Download v2.0.2](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases/tag/v2.0.2) · [Previous version v2.0.1](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases/tag/v2.0.1) · [All versions](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases)
+[日本語](README.ja.md) · [SnapRef workflow](examples/WAI-Anima-Turbo-SnapRef-3View.json) · [Download v2.0.3](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases/tag/v2.0.3) · [Previous version v2.0.2](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases/tag/v2.0.2) · [All versions](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases)
 
-## v2.0 reference model and workflow
+## v2.0.3 — SnapRef v3 FP8
 
 If WAI-ANIMA and Turbo are already installed, add these two components.
 
 | New component | Location under ComfyUI |
 |---|---|
-| [SnapRef v2s PRE1 adapter](https://huggingface.co/0ppxnhximxr/snapref-v2s/resolve/main/snapref_v2s_pre1.safetensors) | `models/loras/snapref_v2s_pre1.safetensors` |
-| [SnapRef custom node](https://github.com/ArcAnima/SnapRef/tree/main/comfyui_nodes/snapref) | Copy the `comfyui_nodes/snapref` folder to `custom_nodes/snapref/` |
+| [SnapRef v3 FP8](https://huggingface.co/0ppxnhximxr/snapref-v3/resolve/main/snapref_v3_fp8.safetensors?download=true) · 392 MB | `models/loras/snapref_v3_fp8.safetensors` |
+| [SnapRef v3 · ComfyUI](https://huggingface.co/0ppxnhximxr/snapref-v3/tree/main/comfyui/snapref) | `comfyui/snapref/` → `custom_nodes/snapref/` |
 
-Restart ComfyUI, reload the browser and open the workflow linked above. Select PRE1 in **SnapRef (Advanced) → adapter**.
+Update the entire SnapRef folder above, including `web`. Restart ComfyUI and refresh the browser. In an existing workflow, select `snapref_v3_fp8.safetensors` under **SnapRef (Advanced) → adapter** and save the workflow. Keep the same connections. Select [v2s PRE1](https://huggingface.co/0ppxnhximxr/snapref-v2s/resolve/main/snapref_v2s_pre1.safetensors) in the same menu to switch back.
 
 ### Generation models
 
@@ -37,8 +37,8 @@ The familiar sheet controls build on the author's [MOSS-Image](https://github.co
 
 The [WAI-ANIMA + Turbo workflow](examples/WAI-Anima-Turbo-SnapRef-3View.json) starts with full-body front, side and back views. In the Designer's view selector, choose a preset or select any of the 13 views: six head angles, three full-body angles, clothing front/back, hands and footwear. Each selected view uses the same model path. We tested SnapRef on and off on the GPU with the three full-body views.
 
-1. Install the [SnapRef custom node for Anima](https://github.com/ArcAnima/SnapRef/tree/main/comfyui_nodes/snapref). Extract the [official ZIP](https://github.com/ArcAnima/SnapRef/archive/refs/heads/main.zip) and copy its `comfyui_nodes/snapref` folder to `ComfyUI/custom_nodes/snapref/`.
-2. Put [snapref_v2s_pre1.safetensors](https://huggingface.co/0ppxnhximxr/snapref-v2s/blob/main/snapref_v2s_pre1.safetensors) in `ComfyUI/models/loras/`. Restart ComfyUI, reload the browser and open the workflow. It uses **SnapRef (Advanced)** in **Character & Style** mode (`cs`). Select the PRE1 file in its **adapter** field.
+1. [SnapRef v3](https://huggingface.co/0ppxnhximxr/snapref-v3/tree/main/comfyui/snapref) — Copy all files into `ComfyUI/custom_nodes/snapref/` with `__init__.py` directly inside it.
+2. [snapref_v3_fp8.safetensors](https://huggingface.co/0ppxnhximxr/snapref-v3/resolve/main/snapref_v3_fp8.safetensors?download=true) — Place the file in `ComfyUI/models/loras/` and restart ComfyUI. The supplied workflow uses **SnapRef (Advanced)** in Character & Style mode (`cs`) with **Two characters** off.
 3. Choose the reference in **Load Image**. For image-only generation in v2.0.1 or later, turn **SnapRef ON / OFF** on, set the Tagger to manual input and leave the manual prompt empty. In the supplied **cs** mode no trigger word or reference caption is needed. The Designer supplies the view directions. Turn image tagging on if you also want appearance tags. In **style** mode, describe the intended character because the reference supplies only the style.
 4. With SnapRef off, use image tagging or enter a description to specify a character. With both off and the manual prompt blank, generation uses just the view and part instructions. If multiple subjects are detected with multiple-subject tags disabled, automatic appearance tags are skipped and explicit part instructions still apply. The standard **Save Image** node saves the sheet.
 

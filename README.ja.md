@@ -1,17 +1,17 @@
-# Anima Character Sheet Designer — v2.0.2
+# Anima Character Sheet Designer — v2.0.3
 
-[English](README.md) · [SnapRefワークフロー](examples/WAI-Anima-Turbo-SnapRef-3View.json) · [v2.0.2 ダウンロード](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases/tag/v2.0.2) · [旧版 v2.0.1](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases/tag/v2.0.1) · [全バージョン](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases)
+[English](README.md) · [SnapRefワークフロー](examples/WAI-Anima-Turbo-SnapRef-3View.json) · [v2.0.3 ダウンロード](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases/tag/v2.0.3) · [旧版 v2.0.2](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases/tag/v2.0.2) · [全バージョン](https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer/releases)
 
-## v2.0の追加モデルとワークフロー
+## v2.0.3 — SnapRef v3 FP8
 
 WAI-ANIMA＋Turboを導入済みなら、追加するのは次の2点です。
 
 | 追加するもの | ComfyUI内の配置先 |
 |---|---|
-| [SnapRef v2s PRE1 アダプター](https://huggingface.co/0ppxnhximxr/snapref-v2s/resolve/main/snapref_v2s_pre1.safetensors) | `models/loras/snapref_v2s_pre1.safetensors` |
-| [SnapRefカスタムノード](https://github.com/ArcAnima/SnapRef/tree/main/comfyui_nodes/snapref) | `comfyui_nodes/snapref` フォルダーを `custom_nodes/snapref/` にコピー |
+| [SnapRef v3 FP8](https://huggingface.co/0ppxnhximxr/snapref-v3/resolve/main/snapref_v3_fp8.safetensors?download=true) · 392 MB | `models/loras/snapref_v3_fp8.safetensors` |
+| [SnapRef v3 · ComfyUI](https://huggingface.co/0ppxnhximxr/snapref-v3/tree/main/comfyui/snapref) | `comfyui/snapref/` → `custom_nodes/snapref/` |
 
-ComfyUIを再起動してブラウザーを再読み込みし、上のワークフローを開きます。**SnapRef (Advanced) → adapter** でPRE1を選びます。
+旧版をお使いの場合は、上の公式フォルダーの中身を `web` ごと更新し、ComfyUIを再起動してブラウザーを再読み込みします。既存のワークフローでは **SnapRef (Advanced) → adapter** で `snapref_v3_fp8.safetensors` を選び、ワークフローを保存してください。配線はそのまま使えます。同じ欄で [v2s PRE1](https://huggingface.co/0ppxnhximxr/snapref-v2s/resolve/main/snapref_v2s_pre1.safetensors) に戻せます。
 
 ### 生成用モデル
 
@@ -36,8 +36,8 @@ ComfyUIで **Anima用のキャラクターシート** を作成します。最�
 
 [WAI-ANIMA＋Turbo用ワークフロー](examples/WAI-Anima-Turbo-SnapRef-3View.json)の初期値は全身の正面・横・背面です。Designer上部のビュー選択欄 でプリセットを替えるか、顔6方向・全身3方向・衣装の前後・手・履物の計13ビューから選べます。選んだビューすべてに同じモデル設定が適用されます。SnapRefオン・オフのGPU生成は全身3面で確認しました。
 
-1. [Anima用SnapRefカスタムノード](https://github.com/ArcAnima/SnapRef/tree/main/comfyui_nodes/snapref)を追加します。[公式ZIP](https://github.com/ArcAnima/SnapRef/archive/refs/heads/main.zip)を展開し、中の `comfyui_nodes/snapref` フォルダーを `ComfyUI/custom_nodes/snapref/` に配置します。
-2. [snapref_v2s_pre1.safetensors](https://huggingface.co/0ppxnhximxr/snapref-v2s/blob/main/snapref_v2s_pre1.safetensors)を `ComfyUI/models/loras/` に置き、ComfyUIを再起動してブラウザーを再読み込みします。ワークフローで使うノードは **SnapRef (Advanced)** です。**adapter** にPRE1を選び、**mode** はキャラクターと画風の両方を参照する `cs` を使います。
+1. [SnapRef v3](https://huggingface.co/0ppxnhximxr/snapref-v3/tree/main/comfyui/snapref) のファイルを `ComfyUI/custom_nodes/snapref/` に配置します。直下に `__init__.py` があることを確認してください。
+2. [snapref_v3_fp8.safetensors](https://huggingface.co/0ppxnhximxr/snapref-v3/resolve/main/snapref_v3_fp8.safetensors?download=true) を `ComfyUI/models/loras/` に置き、ComfyUIを再起動します。付属ワークフローの **SnapRef (Advanced)** は人物と画風を参照する `cs` モードで、**Two characters** はオフです。
 3. **Load Image** で参照画像を選びます。v2.0.1以降で画像だけを使う場合は **SnapRef ON / OFF** をオンにします。Taggerを手入力に切り替え、人物の入力欄を空欄にします。付属の **cs** モードではトリガー語も参照画像のキャプションも不要です。向きはDesignerが指定します。画像タグも使いたい場合はTaggerの画像解析をオンにします。**style** モードでは画風だけを参照するので、描きたい人物を文章で指定します。
 4. SnapRefがオフのときは、画像タグか手入力で人物を指定できます。両方オフで手入力も空なら、ビューと部位の指示だけで生成します。複数被写体を検出して複数被写体タグが無効なら、自動タグを省き、指定した部位の指示で続行します。結果は標準の **Save Image** で保存します。
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.3
+
+- The WAI-ANIMA + Turbo workflow now selects SnapRef v3 FP8 by default. Update the SnapRef node once, then switch between v3 FP8 and v2s PRE1 in the adapter menu.
+
 ## 2.0.2
 
 - Correct English and Japanese view help so the visible side matches the selected screen direction.
